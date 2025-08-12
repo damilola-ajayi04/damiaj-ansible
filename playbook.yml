@@ -1,0 +1,15 @@
+---
+- name: Damiaj Demo Application
+  hosts: webserver
+  tasks:
+    - name: install apache httpd
+      yum:
+        name: httpd
+        state: latest
+    - name: Start and Enable httpd service
+      service:
+        name: httpd
+        state: started
+        enabled: true
+    - name: copy index html from s3 bucket
+      command: aws s3 cp s3://demo-app-dami/index.html /var/www/html
